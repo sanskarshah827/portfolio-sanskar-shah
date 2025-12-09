@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Movie Manager</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Movie Collection Manager</h1>
+
+      <form id="add-movie-form" class="card">
+        <h3>Add New Movie</h3>
+        <div class="form-row">
+          <input type="text" id="title" placeholder="Title" required />
+          <input type="text" id="genre" placeholder="Genre" />
+          <input type="number" id="year" placeholder="Release Year" required />
+          <button type="submit" class="btn">Add</button>
+        </div>
+      </form>
+
+      <div class="card">
+        <h2>Movie List</h2>
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Search by title or genre"
+        />
+        <div id="movie-list" class="list"></div>
+      </div>
+    </div>
+
+    <!-- Edit modal -->
+    <div id="edit-modal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-content card">
+        <h3>Edit Movie</h3>
+        <form id="edit-form">
+          <input type="hidden" id="edit-id" />
+          <div class="form-row">
+            <input type="text" id="edit-title" placeholder="Title" required />
+            <input type="text" id="edit-genre" placeholder="Genre" />
+            <input type="number" id="edit-year" placeholder="Year" required />
+          </div>
+          <div class="modal-actions">
+            <button type="submit" class="btn">Save</button>
+            <button type="button" id="cancel-edit" class="btn alt">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
